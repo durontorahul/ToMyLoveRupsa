@@ -1,0 +1,556 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #ff1744;
+    --secondary-color: #ff69b4;
+    --accent-color: #ffc0cb;
+    --dark-red: #c41c3b;
+    --light-bg: #fff5f7;
+    --text-dark: #333;
+    --text-light: #666;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #fff5f7 0%, #ffe4e1 100%);
+    color: var(--text-dark);
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* Floating Hearts Background */
+.floating-hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.floating-hearts::before,
+.floating-hearts::after {
+    content: '❤️';
+    position: absolute;
+    opacity: 0.1;
+    font-size: 80px;
+    animation: float 8s infinite ease-in-out;
+}
+
+.floating-hearts::before {
+    top: 10%;
+    left: 5%;
+    animation-delay: 0s;
+}
+
+.floating-hearts::after {
+    top: 30%;
+    right: 5%;
+    animation-delay: 2s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-50px) rotate(10deg);
+    }
+}
+
+/* Hero Section */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #fff0f3 0%, #ffe4eb 50%, #ffc0cb 100%);
+    padding: 20px;
+}
+
+.hero-content {
+    z-index: 2;
+    animation: slideInUp 1s ease-out;
+}
+
+.main-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    color: var(--dark-red);
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.highlight {
+    color: var(--primary-color);
+}
+
+.hero-subtitle {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2rem;
+    color: var(--secondary-color);
+    margin-bottom: 40px;
+    font-weight: 400;
+}
+
+.scroll-btn {
+    padding: 15px 40px;
+    font-size: 1.1rem;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    box-shadow: 0 10px 30px rgba(255, 23, 68, 0.3);
+}
+
+.scroll-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(255, 23, 68, 0.4);
+}
+
+.hearts-animation {
+    position: absolute;
+    bottom: 50px;
+    display: flex;
+    gap: 40px;
+    z-index: 1;
+}
+
+.heart {
+    font-size: 60px;
+    animation: bounce 2s infinite;
+}
+
+.heart:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.heart:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.heart:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-30px);
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Section Styling */
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    color: var(--dark-red);
+    text-align: center;
+    margin-bottom: 60px;
+    position: relative;
+    padding-bottom: 20px;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    border-radius: 2px;
+}
+
+/* Valentine's Week Section */
+.valentine-week {
+    padding: 80px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.day-card {
+    background: white;
+    border-radius: 15px;
+    padding: 40px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(255, 23, 68, 0.1);
+    transition: all 0.3s ease;
+    border-left: 5px solid var(--primary-color);
+    animation: slideInUp 0.6s ease-out;
+    animation-fill-mode: both;
+}
+
+.day-card:nth-child(1) { animation-delay: 0.1s; }
+.day-card:nth-child(2) { animation-delay: 0.2s; }
+.day-card:nth-child(3) { animation-delay: 0.3s; }
+.day-card:nth-child(4) { animation-delay: 0.4s; }
+.day-card:nth-child(5) { animation-delay: 0.5s; }
+.day-card:nth-child(6) { animation-delay: 0.6s; }
+.day-card:nth-child(7) { animation-delay: 0.7s; }
+.day-card:nth-child(8) { animation-delay: 0.8s; }
+
+.day-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(255, 23, 68, 0.2);
+    border-left-color: var(--secondary-color);
+}
+
+.day-header {
+    margin-bottom: 20px;
+}
+
+.day-header h3 {
+    font-size: 1.8rem;
+    color: var(--dark-red);
+    margin-bottom: 5px;
+}
+
+.day-date {
+    color: var(--secondary-color);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.day-content p {
+    color: var(--text-light);
+    line-height: 1.8;
+    margin-bottom: 15px;
+    font-size: 1rem;
+}
+
+.love-message {
+    font-family: 'Great Vibes', cursive;
+    color: var(--primary-color);
+    font-size: 1.3rem;
+    font-style: italic;
+    margin-top: 20px;
+}
+
+/* Gallery Section */
+.gallery-section {
+    padding: 80px 20px;
+    background: linear-gradient(135deg, #fff0f3 0%, #ffe4eb 100%);
+}
+
+.gallery-section .section-title {
+    color: var(--dark-red);
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.gallery-item {
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    height: 280px;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(255, 23, 68, 0.1);
+    transition: all 0.3s ease;
+}
+
+.gallery-item:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 40px rgba(255, 23, 68, 0.2);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+.gallery-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 23, 68, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.gallery-item:hover .gallery-overlay {
+    opacity: 1;
+}
+
+.gallery-overlay p {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-align: center;
+    font-family: 'Great Vibes', cursive;
+}
+
+/* Proposal Section */
+.proposal-section {
+    padding: 80px 20px;
+    background: linear-gradient(135deg, #fff5f7 0%, #fff0f3 100%);
+    text-align: center;
+}
+
+.proposal-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.proposal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    color: var(--dark-red);
+    margin-bottom: 40px;
+}
+
+.proposal-message {
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(255, 23, 68, 0.1);
+    margin-bottom: 40px;
+}
+
+.proposal-message p {
+    color: var(--text-light);
+    line-height: 1.8;
+    margin-bottom: 20px;
+    font-size: 1.05rem;
+}
+
+.big-question {
+    font-family: 'Great Vibes', cursive;
+    color: var(--primary-color);
+    font-size: 2.5rem !important;
+    margin-top: 30px !important;
+    font-weight: 400;
+}
+
+.proposal-buttons {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+
+.btn-yes,
+.btn-no {
+    padding: 18px 50px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.btn-yes {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    box-shadow: 0 10px 30px rgba(255, 23, 68, 0.3);
+}
+
+.btn-yes:hover {
+    transform: scale(1.1);
+    box-shadow: 0 15px 40px rgba(255, 23, 68, 0.4);
+}
+
+.btn-yes:active {
+    transform: scale(0.98);
+}
+
+.btn-no {
+    background: #f0f0f0;
+    color: var(--text-dark);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.btn-no:hover {
+    background: #e0e0e0;
+}
+
+#celebration {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+#celebration.show {
+    opacity: 1;
+}
+
+#celebration h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+#celebration p {
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.8rem;
+    color: var(--secondary-color);
+}
+
+/* Footer */
+.footer {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+    font-size: 1.1rem;
+}
+
+.footer p {
+    margin: 10px 0;
+}
+
+.year {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .main-title {
+        font-size: 2.5rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.3rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+
+    .day-card {
+        padding: 25px;
+    }
+
+    .day-header h3 {
+        font-size: 1.3rem;
+    }
+
+    .proposal-title {
+        font-size: 1.8rem;
+    }
+
+    .big-question {
+        font-size: 1.5rem !important;
+    }
+
+    .proposal-buttons {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .btn-yes,
+    .btn-no {
+        padding: 15px 40px;
+        font-size: 1rem;
+        width: 100%;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-title {
+        font-size: 2rem;
+    }
+
+    .scroll-btn {
+        padding: 12px 30px;
+        font-size: 1rem;
+    }
+
+    .hearts-animation {
+        gap: 20px;
+    }
+
+    .heart {
+        font-size: 40px;
+    }
+
+    .day-card {
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+    }
+
+    .proposal-message {
+        padding: 20px;
+    }
+}
+
+/* Animations */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.hidden {
+    display: none !important;
+}
