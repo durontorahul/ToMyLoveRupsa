@@ -190,3 +190,44 @@ window.addEventListener('scroll', () => {
         parallax.style.transform = `translateY(${window.scrollY * 0.5}px)`;
     }
 });
+// Music Control
+        // TO ADD MUSIC: 
+        // 1. Upload your music file (MP3) to GitHub repository
+        // 2. Name it: romantic-song.mp3 (or any name you like)
+        // 3. Uncomment the code below and update the filename
+        
+        
+        const bgMusic = document.getElementById('bgMusic');
+        const musicControl = document.getElementById('musicControl');
+        let musicPlaying = false;
+
+        // Set initial volume (0.0 to 1.0)
+        bgMusic.volume = 0.5; // 50% volume
+
+        musicControl.addEventListener('click', () => {
+            if (musicPlaying) {
+                bgMusic.pause();
+                musicControl.innerHTML = '🎵 Play Music';
+                musicControl.style.background = 'rgba(255, 255, 255, 0.9)';
+                musicControl.style.color = '#333';
+            } else {
+                bgMusic.play();
+                musicControl.innerHTML = '🎵 Pause Music';
+                musicControl.style.background = 'linear-gradient(135deg, var(--rose-pink), var(--deep-rose))';
+                musicControl.style.color = 'white';
+            }
+            musicPlaying = !musicPlaying;
+        });
+
+        // Optional: Fade in music when starting
+        bgMusic.addEventListener('play', () => {
+            bgMusic.volume = 0;
+            let fadeIn = setInterval(() => {
+                if (bgMusic.volume < 0.5) {
+                    bgMusic.volume += 0.05;
+                } else {
+                    clearInterval(fadeIn);
+                }
+            }, 100);
+        });
+        
